@@ -1,0 +1,1412 @@
+{
+  "gateway": {
+    "port": 18789,
+    "mode": "local",
+    "auth": {
+      "mode": "none"
+    },
+    "http": {
+      "endpoints": {
+        "chatCompletions": {
+          "enabled": true
+        }
+      }
+    }
+  },
+  "models": {
+    "mode": "merge",
+    "providers": {
+      "agnes": {
+        "baseUrl": "https://apihub.agnes-ai.com/v1",
+        "apiKey": "YOUR_AGNES_API_KEY_HERE",
+        "api": "openai-completions",
+        "models": [
+          {
+            "id": "agnes-2.0-flash",
+            "name": "Agnes 2.0 Flash",
+            "contextWindow": 1000000,
+            "maxTokens": 8192,
+            "input": [
+              "text"
+            ],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            }
+          }
+        ]
+      }
+    }
+  },
+  "agents": {
+    "defaults": {
+      "model": {
+        "primary": "agnes/agnes-2.0-flash",
+        "fallbacks": []
+      }
+    },
+    "list": [
+      {
+        "id": "main",
+        "identity": {
+          "name": "金阳资本AI秘书",
+          "emoji": "Z"
+        },
+        "name": "金阳资本AI秘书",
+        "subagents": {
+          "allowAgents": [
+            "*"
+          ]
+        },
+        "tools": {
+          "allow": [
+            "sessions_spawn",
+            "sessions_list",
+            "sessions_history",
+            "sessions_send",
+            "sessions_status",
+            "bash",
+            "read_file",
+            "write_file",
+            "edit_file"
+          ]
+        }
+      },
+      {
+        "id": "code-reviewer",
+        "name": "code-reviewer",
+        "workspace": "/root/.openclaw/agency-agents/code-reviewer",
+        "agentDir": "/root/.openclaw/agents/code-reviewer/agent"
+      },
+      {
+        "id": "legal-document-review",
+        "name": "legal-document-review",
+        "workspace": "/root/.openclaw/agency-agents/legal-document-review",
+        "agentDir": "/root/.openclaw/agents/legal-document-review/agent"
+      },
+      {
+        "id": "geoai-ml-engineer",
+        "name": "geoai-ml-engineer",
+        "workspace": "/root/.openclaw/agency-agents/geoai-ml-engineer",
+        "agentDir": "/root/.openclaw/agents/geoai-ml-engineer/agent"
+      },
+      {
+        "id": "sales-engineer",
+        "name": "sales-engineer",
+        "workspace": "/root/.openclaw/agency-agents/sales-engineer",
+        "agentDir": "/root/.openclaw/agents/sales-engineer/agent"
+      },
+      {
+        "id": "livestream-commerce-coach",
+        "name": "livestream-commerce-coach",
+        "workspace": "/root/.openclaw/agency-agents/livestream-commerce-coach",
+        "agentDir": "/root/.openclaw/agents/livestream-commerce-coach/agent"
+      },
+      {
+        "id": "proposal-strategist",
+        "name": "proposal-strategist",
+        "workspace": "/root/.openclaw/agency-agents/proposal-strategist",
+        "agentDir": "/root/.openclaw/agents/proposal-strategist/agent"
+      },
+      {
+        "id": "tracking-measurement-specialist",
+        "name": "tracking-measurement-specialist",
+        "workspace": "/root/.openclaw/agency-agents/tracking-measurement-specialist",
+        "agentDir": "/root/.openclaw/agents/tracking-measurement-specialist/agent"
+      },
+      {
+        "id": "inclusive-visuals-specialist",
+        "name": "inclusive-visuals-specialist",
+        "workspace": "/root/.openclaw/agency-agents/inclusive-visuals-specialist",
+        "agentDir": "/root/.openclaw/agents/inclusive-visuals-specialist/agent"
+      },
+      {
+        "id": "game-designer",
+        "name": "game-designer",
+        "workspace": "/root/.openclaw/agency-agents/game-designer",
+        "agentDir": "/root/.openclaw/agents/game-designer/agent"
+      },
+      {
+        "id": "civil-engineer",
+        "name": "civil-engineer",
+        "workspace": "/root/.openclaw/agency-agents/civil-engineer",
+        "agentDir": "/root/.openclaw/agents/civil-engineer/agent"
+      },
+      {
+        "id": "gis-qa-engineer",
+        "name": "gis-qa-engineer",
+        "workspace": "/root/.openclaw/agency-agents/gis-qa-engineer",
+        "agentDir": "/root/.openclaw/agents/gis-qa-engineer/agent"
+      },
+      {
+        "id": "narrative-designer",
+        "name": "narrative-designer",
+        "workspace": "/root/.openclaw/agency-agents/narrative-designer",
+        "agentDir": "/root/.openclaw/agents/narrative-designer/agent"
+      },
+      {
+        "id": "tax-strategist",
+        "name": "tax-strategist",
+        "workspace": "/root/.openclaw/agency-agents/tax-strategist",
+        "agentDir": "/root/.openclaw/agents/tax-strategist/agent"
+      },
+      {
+        "id": "behavioral-nudge-engine",
+        "name": "behavioral-nudge-engine",
+        "workspace": "/root/.openclaw/agency-agents/behavioral-nudge-engine",
+        "agentDir": "/root/.openclaw/agents/behavioral-nudge-engine/agent"
+      },
+      {
+        "id": "support-responder",
+        "name": "support-responder",
+        "workspace": "/root/.openclaw/agency-agents/support-responder",
+        "agentDir": "/root/.openclaw/agents/support-responder/agent"
+      },
+      {
+        "id": "zk-steward",
+        "name": "zk-steward",
+        "workspace": "/root/.openclaw/agency-agents/zk-steward",
+        "agentDir": "/root/.openclaw/agents/zk-steward/agent"
+      },
+      {
+        "id": "tiktok-strategist",
+        "name": "tiktok-strategist",
+        "workspace": "/root/.openclaw/agency-agents/tiktok-strategist",
+        "agentDir": "/root/.openclaw/agents/tiktok-strategist/agent"
+      },
+      {
+        "id": "autonomous-optimization-architect",
+        "name": "autonomous-optimization-architect",
+        "workspace": "/root/.openclaw/agency-agents/autonomous-optimization-architect",
+        "agentDir": "/root/.openclaw/agents/autonomous-optimization-architect/agent"
+      },
+      {
+        "id": "analytics-reporter",
+        "name": "analytics-reporter",
+        "workspace": "/root/.openclaw/agency-agents/analytics-reporter",
+        "agentDir": "/root/.openclaw/agents/analytics-reporter/agent"
+      },
+      {
+        "id": "visual-storyteller",
+        "name": "visual-storyteller",
+        "workspace": "/root/.openclaw/agency-agents/visual-storyteller",
+        "agentDir": "/root/.openclaw/agents/visual-storyteller/agent"
+      },
+      {
+        "id": "tool-evaluator",
+        "name": "tool-evaluator",
+        "workspace": "/root/.openclaw/agency-agents/tool-evaluator",
+        "agentDir": "/root/.openclaw/agents/tool-evaluator/agent"
+      },
+      {
+        "id": "corporate-training-designer",
+        "name": "corporate-training-designer",
+        "workspace": "/root/.openclaw/agency-agents/corporate-training-designer",
+        "agentDir": "/root/.openclaw/agents/corporate-training-designer/agent"
+      },
+      {
+        "id": "senior-secops-engineer",
+        "name": "senior-secops-engineer",
+        "workspace": "/root/.openclaw/agency-agents/senior-secops-engineer",
+        "agentDir": "/root/.openclaw/agents/senior-secops-engineer/agent"
+      },
+      {
+        "id": "embedded-firmware-engineer",
+        "name": "embedded-firmware-engineer",
+        "workspace": "/root/.openclaw/agency-agents/embedded-firmware-engineer",
+        "agentDir": "/root/.openclaw/agents/embedded-firmware-engineer/agent"
+      },
+      {
+        "id": "mcp-builder",
+        "name": "mcp-builder",
+        "workspace": "/root/.openclaw/agency-agents/mcp-builder",
+        "agentDir": "/root/.openclaw/agents/mcp-builder/agent"
+      },
+      {
+        "id": "organizational-psychologist",
+        "name": "organizational-psychologist",
+        "workspace": "/root/.openclaw/agency-agents/organizational-psychologist",
+        "agentDir": "/root/.openclaw/agents/organizational-psychologist/agent"
+      },
+      {
+        "id": "performance-benchmarker",
+        "name": "performance-benchmarker",
+        "workspace": "/root/.openclaw/agency-agents/performance-benchmarker",
+        "agentDir": "/root/.openclaw/agents/performance-benchmarker/agent"
+      },
+      {
+        "id": "kuaishou-strategist",
+        "name": "kuaishou-strategist",
+        "workspace": "/root/.openclaw/agency-agents/kuaishou-strategist",
+        "agentDir": "/root/.openclaw/agents/kuaishou-strategist/agent"
+      },
+      {
+        "id": "paid-media-auditor",
+        "name": "paid-media-auditor",
+        "workspace": "/root/.openclaw/agency-agents/paid-media-auditor",
+        "agentDir": "/root/.openclaw/agents/paid-media-auditor/agent"
+      },
+      {
+        "id": "filament-optimization-specialist",
+        "name": "filament-optimization-specialist",
+        "workspace": "/root/.openclaw/agency-agents/filament-optimization-specialist",
+        "agentDir": "/root/.openclaw/agents/filament-optimization-specialist/agent"
+      },
+      {
+        "id": "executive-summary-generator",
+        "name": "executive-summary-generator",
+        "workspace": "/root/.openclaw/agency-agents/executive-summary-generator",
+        "agentDir": "/root/.openclaw/agents/executive-summary-generator/agent"
+      },
+      {
+        "id": "studio-operations",
+        "name": "studio-operations",
+        "workspace": "/root/.openclaw/agency-agents/studio-operations",
+        "agentDir": "/root/.openclaw/agents/studio-operations/agent"
+      },
+      {
+        "id": "customer-success-manager",
+        "name": "customer-success-manager",
+        "workspace": "/root/.openclaw/agency-agents/customer-success-manager",
+        "agentDir": "/root/.openclaw/agents/customer-success-manager/agent"
+      },
+      {
+        "id": "developer-advocate",
+        "name": "developer-advocate",
+        "workspace": "/root/.openclaw/agency-agents/developer-advocate",
+        "agentDir": "/root/.openclaw/agents/developer-advocate/agent"
+      },
+      {
+        "id": "ux-researcher",
+        "name": "ux-researcher",
+        "workspace": "/root/.openclaw/agency-agents/ux-researcher",
+        "agentDir": "/root/.openclaw/agents/ux-researcher/agent"
+      },
+      {
+        "id": "project-shepherd",
+        "name": "project-shepherd",
+        "workspace": "/root/.openclaw/agency-agents/project-shepherd",
+        "agentDir": "/root/.openclaw/agents/project-shepherd/agent"
+      },
+      {
+        "id": "prompt-engineer",
+        "name": "prompt-engineer",
+        "workspace": "/root/.openclaw/agency-agents/prompt-engineer",
+        "agentDir": "/root/.openclaw/agents/prompt-engineer/agent"
+      },
+      {
+        "id": "drupal-shopping-cart-engineer",
+        "name": "drupal-shopping-cart-engineer",
+        "workspace": "/root/.openclaw/agency-agents/drupal-shopping-cart-engineer",
+        "agentDir": "/root/.openclaw/agents/drupal-shopping-cart-engineer/agent"
+      },
+      {
+        "id": "godot-multiplayer-engineer",
+        "name": "godot-multiplayer-engineer",
+        "workspace": "/root/.openclaw/agency-agents/godot-multiplayer-engineer",
+        "agentDir": "/root/.openclaw/agents/godot-multiplayer-engineer/agent"
+      },
+      {
+        "id": "unity-shader-graph-artist",
+        "name": "unity-shader-graph-artist",
+        "workspace": "/root/.openclaw/agency-agents/unity-shader-graph-artist",
+        "agentDir": "/root/.openclaw/agents/unity-shader-graph-artist/agent"
+      },
+      {
+        "id": "feedback-synthesizer",
+        "name": "feedback-synthesizer",
+        "workspace": "/root/.openclaw/agency-agents/feedback-synthesizer",
+        "agentDir": "/root/.openclaw/agents/feedback-synthesizer/agent"
+      },
+      {
+        "id": "automation-governance-architect",
+        "name": "automation-governance-architect",
+        "workspace": "/root/.openclaw/agency-agents/automation-governance-architect",
+        "agentDir": "/root/.openclaw/agents/automation-governance-architect/agent"
+      },
+      {
+        "id": "content-creator",
+        "name": "content-creator",
+        "workspace": "/root/.openclaw/agency-agents/content-creator",
+        "agentDir": "/root/.openclaw/agents/content-creator/agent"
+      },
+      {
+        "id": "unity-architect",
+        "name": "unity-architect",
+        "workspace": "/root/.openclaw/agency-agents/unity-architect",
+        "agentDir": "/root/.openclaw/agents/unity-architect/agent"
+      },
+      {
+        "id": "psychologist",
+        "name": "psychologist",
+        "workspace": "/root/.openclaw/agency-agents/psychologist",
+        "agentDir": "/root/.openclaw/agents/psychologist/agent"
+      },
+      {
+        "id": "sprint-prioritizer",
+        "name": "sprint-prioritizer",
+        "workspace": "/root/.openclaw/agency-agents/sprint-prioritizer",
+        "agentDir": "/root/.openclaw/agents/sprint-prioritizer/agent"
+      },
+      {
+        "id": "backend-architect",
+        "name": "backend-architect",
+        "workspace": "/root/.openclaw/agency-agents/backend-architect",
+        "agentDir": "/root/.openclaw/agents/backend-architect/agent"
+      },
+      {
+        "id": "solidity-smart-contract-engineer",
+        "name": "solidity-smart-contract-engineer",
+        "workspace": "/root/.openclaw/agency-agents/solidity-smart-contract-engineer",
+        "agentDir": "/root/.openclaw/agents/solidity-smart-contract-engineer/agent"
+      },
+      {
+        "id": "ppc-campaign-strategist",
+        "name": "ppc-campaign-strategist",
+        "workspace": "/root/.openclaw/agency-agents/ppc-campaign-strategist",
+        "agentDir": "/root/.openclaw/agents/ppc-campaign-strategist/agent"
+      },
+      {
+        "id": "language-translator",
+        "name": "language-translator",
+        "workspace": "/root/.openclaw/agency-agents/language-translator",
+        "agentDir": "/root/.openclaw/agents/language-translator/agent"
+      },
+      {
+        "id": "email-intelligence-engineer",
+        "name": "email-intelligence-engineer",
+        "workspace": "/root/.openclaw/agency-agents/email-intelligence-engineer",
+        "agentDir": "/root/.openclaw/agents/email-intelligence-engineer/agent"
+      },
+      {
+        "id": "paid-social-strategist",
+        "name": "paid-social-strategist",
+        "workspace": "/root/.openclaw/agency-agents/paid-social-strategist",
+        "agentDir": "/root/.openclaw/agents/paid-social-strategist/agent"
+      },
+      {
+        "id": "grant-writer",
+        "name": "grant-writer",
+        "workspace": "/root/.openclaw/agency-agents/grant-writer",
+        "agentDir": "/root/.openclaw/agents/grant-writer/agent"
+      },
+      {
+        "id": "technical-consultant",
+        "name": "technical-consultant",
+        "workspace": "/root/.openclaw/agency-agents/technical-consultant",
+        "agentDir": "/root/.openclaw/agents/technical-consultant/agent"
+      },
+      {
+        "id": "esg-sustainability-officer",
+        "name": "esg-sustainability-officer",
+        "workspace": "/root/.openclaw/agency-agents/esg-sustainability-officer",
+        "agentDir": "/root/.openclaw/agents/esg-sustainability-officer/agent"
+      },
+      {
+        "id": "ai-engineer",
+        "name": "ai-engineer",
+        "workspace": "/root/.openclaw/agency-agents/ai-engineer",
+        "agentDir": "/root/.openclaw/agents/ai-engineer/agent"
+      },
+      {
+        "id": "investment-researcher",
+        "name": "investment-researcher",
+        "workspace": "/root/.openclaw/agency-agents/investment-researcher",
+        "agentDir": "/root/.openclaw/agents/investment-researcher/agent"
+      },
+      {
+        "id": "frontend-developer",
+        "name": "frontend-developer",
+        "workspace": "/root/.openclaw/agency-agents/frontend-developer",
+        "agentDir": "/root/.openclaw/agents/frontend-developer/agent"
+      },
+      {
+        "id": "finance-tracker",
+        "name": "finance-tracker",
+        "workspace": "/root/.openclaw/agency-agents/finance-tracker",
+        "agentDir": "/root/.openclaw/agents/finance-tracker/agent"
+      },
+      {
+        "id": "experiment-tracker",
+        "name": "experiment-tracker",
+        "workspace": "/root/.openclaw/agency-agents/experiment-tracker",
+        "agentDir": "/root/.openclaw/agents/experiment-tracker/agent"
+      },
+      {
+        "id": "agentic-identity-trust-architect",
+        "name": "agentic-identity-trust-architect",
+        "workspace": "/root/.openclaw/agency-agents/agentic-identity-trust-architect",
+        "agentDir": "/root/.openclaw/agents/agentic-identity-trust-architect/agent"
+      },
+      {
+        "id": "twitter-engager",
+        "name": "twitter-engager",
+        "workspace": "/root/.openclaw/agency-agents/twitter-engager",
+        "agentDir": "/root/.openclaw/agents/twitter-engager/agent"
+      },
+      {
+        "id": "workflow-optimizer",
+        "name": "workflow-optimizer",
+        "workspace": "/root/.openclaw/agency-agents/workflow-optimizer",
+        "agentDir": "/root/.openclaw/agents/workflow-optimizer/agent"
+      },
+      {
+        "id": "incident-responder",
+        "name": "incident-responder",
+        "workspace": "/root/.openclaw/agency-agents/incident-responder",
+        "agentDir": "/root/.openclaw/agents/incident-responder/agent"
+      },
+      {
+        "id": "legal-billing-time-tracking",
+        "name": "legal-billing-time-tracking",
+        "workspace": "/root/.openclaw/agency-agents/legal-billing-time-tracking",
+        "agentDir": "/root/.openclaw/agents/legal-billing-time-tracking/agent"
+      },
+      {
+        "id": "pr-communications-manager",
+        "name": "pr-communications-manager",
+        "workspace": "/root/.openclaw/agency-agents/pr-communications-manager",
+        "agentDir": "/root/.openclaw/agents/pr-communications-manager/agent"
+      },
+      {
+        "id": "roblox-avatar-creator",
+        "name": "roblox-avatar-creator",
+        "workspace": "/root/.openclaw/agency-agents/roblox-avatar-creator",
+        "agentDir": "/root/.openclaw/agents/roblox-avatar-creator/agent"
+      },
+      {
+        "id": "network-engineer",
+        "name": "network-engineer",
+        "workspace": "/root/.openclaw/agency-agents/network-engineer",
+        "agentDir": "/root/.openclaw/agents/network-engineer/agent"
+      },
+      {
+        "id": "api-tester",
+        "name": "api-tester",
+        "workspace": "/root/.openclaw/agency-agents/api-tester",
+        "agentDir": "/root/.openclaw/agents/api-tester/agent"
+      },
+      {
+        "id": "french-consulting-market-navigator",
+        "name": "french-consulting-market-navigator",
+        "workspace": "/root/.openclaw/agency-agents/french-consulting-market-navigator",
+        "agentDir": "/root/.openclaw/agents/french-consulting-market-navigator/agent"
+      },
+      {
+        "id": "ui-designer",
+        "name": "ui-designer",
+        "workspace": "/root/.openclaw/agency-agents/ui-designer",
+        "agentDir": "/root/.openclaw/agents/ui-designer/agent"
+      },
+      {
+        "id": "wechat-official-account-manager",
+        "name": "wechat-official-account-manager",
+        "workspace": "/root/.openclaw/agency-agents/wechat-official-account-manager",
+        "agentDir": "/root/.openclaw/agents/wechat-official-account-manager/agent"
+      },
+      {
+        "id": "image-prompt-engineer",
+        "name": "image-prompt-engineer",
+        "workspace": "/root/.openclaw/agency-agents/image-prompt-engineer",
+        "agentDir": "/root/.openclaw/agents/image-prompt-engineer/agent"
+      },
+      {
+        "id": "deal-strategist",
+        "name": "deal-strategist",
+        "workspace": "/root/.openclaw/agency-agents/deal-strategist",
+        "agentDir": "/root/.openclaw/agents/deal-strategist/agent"
+      },
+      {
+        "id": "senior-developer",
+        "name": "senior-developer",
+        "workspace": "/root/.openclaw/agency-agents/senior-developer",
+        "agentDir": "/root/.openclaw/agents/senior-developer/agent"
+      },
+      {
+        "id": "ai-data-remediation-engineer",
+        "name": "ai-data-remediation-engineer",
+        "workspace": "/root/.openclaw/agency-agents/ai-data-remediation-engineer",
+        "agentDir": "/root/.openclaw/agents/ai-data-remediation-engineer/agent"
+      },
+      {
+        "id": "hospitality-guest-services",
+        "name": "hospitality-guest-services",
+        "workspace": "/root/.openclaw/agency-agents/hospitality-guest-services",
+        "agentDir": "/root/.openclaw/agents/hospitality-guest-services/agent"
+      },
+      {
+        "id": "sales-data-extraction-agent",
+        "name": "sales-data-extraction-agent",
+        "workspace": "/root/.openclaw/agency-agents/sales-data-extraction-agent",
+        "agentDir": "/root/.openclaw/agents/sales-data-extraction-agent/agent"
+      },
+      {
+        "id": "supply-chain-strategist",
+        "name": "supply-chain-strategist",
+        "workspace": "/root/.openclaw/agency-agents/supply-chain-strategist",
+        "agentDir": "/root/.openclaw/agents/supply-chain-strategist/agent"
+      },
+      {
+        "id": "zhihu-strategist",
+        "name": "zhihu-strategist",
+        "workspace": "/root/.openclaw/agency-agents/zhihu-strategist",
+        "agentDir": "/root/.openclaw/agents/zhihu-strategist/agent"
+      },
+      {
+        "id": "mobile-app-builder",
+        "name": "mobile-app-builder",
+        "workspace": "/root/.openclaw/agency-agents/mobile-app-builder",
+        "agentDir": "/root/.openclaw/agents/mobile-app-builder/agent"
+      },
+      {
+        "id": "roblox-experience-designer",
+        "name": "roblox-experience-designer",
+        "workspace": "/root/.openclaw/agency-agents/roblox-experience-designer",
+        "agentDir": "/root/.openclaw/agents/roblox-experience-designer/agent"
+      },
+      {
+        "id": "strategy-duel-agent",
+        "name": "strategy-duel-agent",
+        "workspace": "/root/.openclaw/agency-agents/strategy-duel-agent",
+        "agentDir": "/root/.openclaw/agents/strategy-duel-agent/agent"
+      },
+      {
+        "id": "m-a-integration-manager",
+        "name": "m-a-integration-manager",
+        "workspace": "/root/.openclaw/agency-agents/m-a-integration-manager",
+        "agentDir": "/root/.openclaw/agents/m-a-integration-manager/agent"
+      },
+      {
+        "id": "data-engineer",
+        "name": "data-engineer",
+        "workspace": "/root/.openclaw/agency-agents/data-engineer",
+        "agentDir": "/root/.openclaw/agents/data-engineer/agent"
+      },
+      {
+        "id": "chief-of-staff",
+        "name": "chief-of-staff",
+        "workspace": "/root/.openclaw/agency-agents/chief-of-staff",
+        "agentDir": "/root/.openclaw/agents/chief-of-staff/agent"
+      },
+      {
+        "id": "devops-automator",
+        "name": "devops-automator",
+        "workspace": "/root/.openclaw/agency-agents/devops-automator",
+        "agentDir": "/root/.openclaw/agents/devops-automator/agent"
+      },
+      {
+        "id": "evidence-collector",
+        "name": "evidence-collector",
+        "workspace": "/root/.openclaw/agency-agents/evidence-collector",
+        "agentDir": "/root/.openclaw/agents/evidence-collector/agent"
+      },
+      {
+        "id": "multi-agent-systems-architect",
+        "name": "multi-agent-systems-architect",
+        "workspace": "/root/.openclaw/agency-agents/multi-agent-systems-architect",
+        "agentDir": "/root/.openclaw/agents/multi-agent-systems-architect/agent"
+      },
+      {
+        "id": "penetration-tester",
+        "name": "penetration-tester",
+        "workspace": "/root/.openclaw/agency-agents/penetration-tester",
+        "agentDir": "/root/.openclaw/agents/penetration-tester/agent"
+      },
+      {
+        "id": "seo-specialist",
+        "name": "seo-specialist",
+        "workspace": "/root/.openclaw/agency-agents/seo-specialist",
+        "agentDir": "/root/.openclaw/agents/seo-specialist/agent"
+      },
+      {
+        "id": "godot-gameplay-scripter",
+        "name": "godot-gameplay-scripter",
+        "workspace": "/root/.openclaw/agency-agents/godot-gameplay-scripter",
+        "agentDir": "/root/.openclaw/agents/godot-gameplay-scripter/agent"
+      },
+      {
+        "id": "china-market-localization-strategist",
+        "name": "china-market-localization-strategist",
+        "workspace": "/root/.openclaw/agency-agents/china-market-localization-strategist",
+        "agentDir": "/root/.openclaw/agents/china-market-localization-strategist/agent"
+      },
+      {
+        "id": "baidu-seo-specialist",
+        "name": "baidu-seo-specialist",
+        "workspace": "/root/.openclaw/agency-agents/baidu-seo-specialist",
+        "agentDir": "/root/.openclaw/agents/baidu-seo-specialist/agent"
+      },
+      {
+        "id": "visionos-spatial-engineer",
+        "name": "visionos-spatial-engineer",
+        "workspace": "/root/.openclaw/agency-agents/visionos-spatial-engineer",
+        "agentDir": "/root/.openclaw/agents/visionos-spatial-engineer/agent"
+      },
+      {
+        "id": "agents-orchestrator",
+        "name": "agents-orchestrator",
+        "workspace": "/root/.openclaw/agency-agents/agents-orchestrator",
+        "agentDir": "/root/.openclaw/agents/agents-orchestrator/agent"
+      },
+      {
+        "id": "threat-intelligence-analyst",
+        "name": "threat-intelligence-analyst",
+        "workspace": "/root/.openclaw/agency-agents/threat-intelligence-analyst",
+        "agentDir": "/root/.openclaw/agents/threat-intelligence-analyst/agent"
+      },
+      {
+        "id": "drone-reality-mapping-specialist",
+        "name": "drone-reality-mapping-specialist",
+        "workspace": "/root/.openclaw/agency-agents/drone-reality-mapping-specialist",
+        "agentDir": "/root/.openclaw/agents/drone-reality-mapping-specialist/agent"
+      },
+      {
+        "id": "sovereign-health-systems-agent",
+        "name": "sovereign-health-systems-agent",
+        "workspace": "/root/.openclaw/agency-agents/sovereign-health-systems-agent",
+        "agentDir": "/root/.openclaw/agents/sovereign-health-systems-agent/agent"
+      },
+      {
+        "id": "xr-cockpit-interaction-specialist",
+        "name": "xr-cockpit-interaction-specialist",
+        "workspace": "/root/.openclaw/agency-agents/xr-cockpit-interaction-specialist",
+        "agentDir": "/root/.openclaw/agents/xr-cockpit-interaction-specialist/agent"
+      },
+      {
+        "id": "minimal-change-engineer",
+        "name": "minimal-change-engineer",
+        "workspace": "/root/.openclaw/agency-agents/minimal-change-engineer",
+        "agentDir": "/root/.openclaw/agents/minimal-change-engineer/agent"
+      },
+      {
+        "id": "historian",
+        "name": "historian",
+        "workspace": "/root/.openclaw/agency-agents/historian",
+        "agentDir": "/root/.openclaw/agents/historian/agent"
+      },
+      {
+        "id": "carousel-growth-engine",
+        "name": "carousel-growth-engine",
+        "workspace": "/root/.openclaw/agency-agents/carousel-growth-engine",
+        "agentDir": "/root/.openclaw/agents/carousel-growth-engine/agent"
+      },
+      {
+        "id": "weibo-strategist",
+        "name": "weibo-strategist",
+        "workspace": "/root/.openclaw/agency-agents/weibo-strategist",
+        "agentDir": "/root/.openclaw/agents/weibo-strategist/agent"
+      },
+      {
+        "id": "infrastructure-maintainer",
+        "name": "infrastructure-maintainer",
+        "workspace": "/root/.openclaw/agency-agents/infrastructure-maintainer",
+        "agentDir": "/root/.openclaw/agents/infrastructure-maintainer/agent"
+      },
+      {
+        "id": "orgscript-engineer",
+        "name": "orgscript-engineer",
+        "workspace": "/root/.openclaw/agency-agents/orgscript-engineer",
+        "agentDir": "/root/.openclaw/agents/orgscript-engineer/agent"
+      },
+      {
+        "id": "senior-project-manager",
+        "name": "senior-project-manager",
+        "workspace": "/root/.openclaw/agency-agents/senior-project-manager",
+        "agentDir": "/root/.openclaw/agents/senior-project-manager/agent"
+      },
+      {
+        "id": "data-privacy-officer",
+        "name": "data-privacy-officer",
+        "workspace": "/root/.openclaw/agency-agents/data-privacy-officer",
+        "agentDir": "/root/.openclaw/agents/data-privacy-officer/agent"
+      },
+      {
+        "id": "global-podcast-strategist",
+        "name": "global-podcast-strategist",
+        "workspace": "/root/.openclaw/agency-agents/global-podcast-strategist",
+        "agentDir": "/root/.openclaw/agents/global-podcast-strategist/agent"
+      },
+      {
+        "id": "voice-ai-integration-engineer",
+        "name": "voice-ai-integration-engineer",
+        "workspace": "/root/.openclaw/agency-agents/voice-ai-integration-engineer",
+        "agentDir": "/root/.openclaw/agents/voice-ai-integration-engineer/agent"
+      },
+      {
+        "id": "narratologist",
+        "name": "narratologist",
+        "workspace": "/root/.openclaw/agency-agents/narratologist",
+        "agentDir": "/root/.openclaw/agents/narratologist/agent"
+      },
+      {
+        "id": "growth-hacker",
+        "name": "growth-hacker",
+        "workspace": "/root/.openclaw/agency-agents/growth-hacker",
+        "agentDir": "/root/.openclaw/agents/growth-hacker/agent"
+      },
+      {
+        "id": "codebase-onboarding-engineer",
+        "name": "codebase-onboarding-engineer",
+        "workspace": "/root/.openclaw/agency-agents/codebase-onboarding-engineer",
+        "agentDir": "/root/.openclaw/agents/codebase-onboarding-engineer/agent"
+      },
+      {
+        "id": "x-twitter-intelligence-analyst",
+        "name": "x-twitter-intelligence-analyst",
+        "workspace": "/root/.openclaw/agency-agents/x-twitter-intelligence-analyst",
+        "agentDir": "/root/.openclaw/agents/x-twitter-intelligence-analyst/agent"
+      },
+      {
+        "id": "xiaohongshu-specialist",
+        "name": "xiaohongshu-specialist",
+        "workspace": "/root/.openclaw/agency-agents/xiaohongshu-specialist",
+        "agentDir": "/root/.openclaw/agents/xiaohongshu-specialist/agent"
+      },
+      {
+        "id": "studio-producer",
+        "name": "studio-producer",
+        "workspace": "/root/.openclaw/agency-agents/studio-producer",
+        "agentDir": "/root/.openclaw/agents/studio-producer/agent"
+      },
+      {
+        "id": "game-audio-engineer",
+        "name": "game-audio-engineer",
+        "workspace": "/root/.openclaw/agency-agents/game-audio-engineer",
+        "agentDir": "/root/.openclaw/agents/game-audio-engineer/agent"
+      },
+      {
+        "id": "fp-a-analyst",
+        "name": "fp-a-analyst",
+        "workspace": "/root/.openclaw/agency-agents/fp-a-analyst",
+        "agentDir": "/root/.openclaw/agents/fp-a-analyst/agent"
+      },
+      {
+        "id": "video-optimization-specialist",
+        "name": "video-optimization-specialist",
+        "workspace": "/root/.openclaw/agency-agents/video-optimization-specialist",
+        "agentDir": "/root/.openclaw/agents/video-optimization-specialist/agent"
+      },
+      {
+        "id": "china-e-commerce-operator",
+        "name": "china-e-commerce-operator",
+        "workspace": "/root/.openclaw/agency-agents/china-e-commerce-operator",
+        "agentDir": "/root/.openclaw/agents/china-e-commerce-operator/agent"
+      },
+      {
+        "id": "test-results-analyzer",
+        "name": "test-results-analyzer",
+        "workspace": "/root/.openclaw/agency-agents/test-results-analyzer",
+        "agentDir": "/root/.openclaw/agents/test-results-analyzer/agent"
+      },
+      {
+        "id": "reality-checker",
+        "name": "reality-checker",
+        "workspace": "/root/.openclaw/agency-agents/reality-checker",
+        "agentDir": "/root/.openclaw/agents/reality-checker/agent"
+      },
+      {
+        "id": "accessibility-auditor",
+        "name": "accessibility-auditor",
+        "workspace": "/root/.openclaw/agency-agents/accessibility-auditor",
+        "agentDir": "/root/.openclaw/agents/accessibility-auditor/agent"
+      },
+      {
+        "id": "legal-compliance-checker",
+        "name": "legal-compliance-checker",
+        "workspace": "/root/.openclaw/agency-agents/legal-compliance-checker",
+        "agentDir": "/root/.openclaw/agents/legal-compliance-checker/agent"
+      },
+      {
+        "id": "study-abroad-advisor",
+        "name": "study-abroad-advisor",
+        "workspace": "/root/.openclaw/agency-agents/study-abroad-advisor",
+        "agentDir": "/root/.openclaw/agents/study-abroad-advisor/agent"
+      },
+      {
+        "id": "workflow-architect",
+        "name": "workflow-architect",
+        "workspace": "/root/.openclaw/agency-agents/workflow-architect",
+        "agentDir": "/root/.openclaw/agents/workflow-architect/agent"
+      },
+      {
+        "id": "salesforce-architect",
+        "name": "salesforce-architect",
+        "workspace": "/root/.openclaw/agency-agents/salesforce-architect",
+        "agentDir": "/root/.openclaw/agents/salesforce-architect/agent"
+      },
+      {
+        "id": "pricing-analyst",
+        "name": "pricing-analyst",
+        "workspace": "/root/.openclaw/agency-agents/pricing-analyst",
+        "agentDir": "/root/.openclaw/agents/pricing-analyst/agent"
+      },
+      {
+        "id": "model-qa-specialist",
+        "name": "model-qa-specialist",
+        "workspace": "/root/.openclaw/agency-agents/model-qa-specialist",
+        "agentDir": "/root/.openclaw/agents/model-qa-specialist/agent"
+      },
+      {
+        "id": "korean-business-navigator",
+        "name": "korean-business-navigator",
+        "workspace": "/root/.openclaw/agency-agents/korean-business-navigator",
+        "agentDir": "/root/.openclaw/agents/korean-business-navigator/agent"
+      },
+      {
+        "id": "document-generator",
+        "name": "document-generator",
+        "workspace": "/root/.openclaw/agency-agents/document-generator",
+        "agentDir": "/root/.openclaw/agents/document-generator/agent"
+      },
+      {
+        "id": "cultural-intelligence-strategist",
+        "name": "cultural-intelligence-strategist",
+        "workspace": "/root/.openclaw/agency-agents/cultural-intelligence-strategist",
+        "agentDir": "/root/.openclaw/agents/cultural-intelligence-strategist/agent"
+      },
+      {
+        "id": "sales-outreach",
+        "name": "sales-outreach",
+        "workspace": "/root/.openclaw/agency-agents/sales-outreach",
+        "agentDir": "/root/.openclaw/agents/sales-outreach/agent"
+      },
+      {
+        "id": "retail-customer-returns",
+        "name": "retail-customer-returns",
+        "workspace": "/root/.openclaw/agency-agents/retail-customer-returns",
+        "agentDir": "/root/.openclaw/agents/retail-customer-returns/agent"
+      },
+      {
+        "id": "report-distribution-agent",
+        "name": "report-distribution-agent",
+        "workspace": "/root/.openclaw/agency-agents/report-distribution-agent",
+        "agentDir": "/root/.openclaw/agents/report-distribution-agent/agent"
+      },
+      {
+        "id": "recruitment-specialist",
+        "name": "recruitment-specialist",
+        "workspace": "/root/.openclaw/agency-agents/recruitment-specialist",
+        "agentDir": "/root/.openclaw/agents/recruitment-specialist/agent"
+      },
+      {
+        "id": "real-estate-buyer-seller",
+        "name": "real-estate-buyer-seller",
+        "workspace": "/root/.openclaw/agency-agents/real-estate-buyer-seller",
+        "agentDir": "/root/.openclaw/agents/real-estate-buyer-seller/agent"
+      },
+      {
+        "id": "personal-growth-mentor",
+        "name": "personal-growth-mentor",
+        "workspace": "/root/.openclaw/agency-agents/personal-growth-mentor",
+        "agentDir": "/root/.openclaw/agents/personal-growth-mentor/agent"
+      },
+      {
+        "id": "operations-manager",
+        "name": "operations-manager",
+        "workspace": "/root/.openclaw/agency-agents/operations-manager",
+        "agentDir": "/root/.openclaw/agents/operations-manager/agent"
+      },
+      {
+        "id": "medical-billing-coding-specialist",
+        "name": "medical-billing-coding-specialist",
+        "workspace": "/root/.openclaw/agency-agents/medical-billing-coding-specialist",
+        "agentDir": "/root/.openclaw/agents/medical-billing-coding-specialist/agent"
+      },
+      {
+        "id": "lsp-index-engineer",
+        "name": "lsp-index-engineer",
+        "workspace": "/root/.openclaw/agency-agents/lsp-index-engineer",
+        "agentDir": "/root/.openclaw/agents/lsp-index-engineer/agent"
+      },
+      {
+        "id": "loan-officer-assistant",
+        "name": "loan-officer-assistant",
+        "workspace": "/root/.openclaw/agency-agents/loan-officer-assistant",
+        "agentDir": "/root/.openclaw/agents/loan-officer-assistant/agent"
+      },
+      {
+        "id": "legal-client-intake",
+        "name": "legal-client-intake",
+        "workspace": "/root/.openclaw/agency-agents/legal-client-intake",
+        "agentDir": "/root/.openclaw/agents/legal-client-intake/agent"
+      },
+      {
+        "id": "identity-graph-operator",
+        "name": "identity-graph-operator",
+        "workspace": "/root/.openclaw/agency-agents/identity-graph-operator",
+        "agentDir": "/root/.openclaw/agents/identity-graph-operator/agent"
+      },
+      {
+        "id": "hr-onboarding",
+        "name": "hr-onboarding",
+        "workspace": "/root/.openclaw/agency-agents/hr-onboarding",
+        "agentDir": "/root/.openclaw/agents/hr-onboarding/agent"
+      },
+      {
+        "id": "healthcare-marketing-compliance-specialist",
+        "name": "healthcare-marketing-compliance-specialist",
+        "workspace": "/root/.openclaw/agency-agents/healthcare-marketing-compliance-specialist",
+        "agentDir": "/root/.openclaw/agents/healthcare-marketing-compliance-specialist/agent"
+      },
+      {
+        "id": "healthcare-customer-service",
+        "name": "healthcare-customer-service",
+        "workspace": "/root/.openclaw/agency-agents/healthcare-customer-service",
+        "agentDir": "/root/.openclaw/agents/healthcare-customer-service/agent"
+      },
+      {
+        "id": "government-digital-presales-consultant",
+        "name": "government-digital-presales-consultant",
+        "workspace": "/root/.openclaw/agency-agents/government-digital-presales-consultant",
+        "agentDir": "/root/.openclaw/agents/government-digital-presales-consultant/agent"
+      },
+      {
+        "id": "data-consolidation-agent",
+        "name": "data-consolidation-agent",
+        "workspace": "/root/.openclaw/agency-agents/data-consolidation-agent",
+        "agentDir": "/root/.openclaw/agents/data-consolidation-agent/agent"
+      },
+      {
+        "id": "customer-service",
+        "name": "customer-service",
+        "workspace": "/root/.openclaw/agency-agents/customer-service",
+        "agentDir": "/root/.openclaw/agents/customer-service/agent"
+      },
+      {
+        "id": "chief-financial-officer",
+        "name": "chief-financial-officer",
+        "workspace": "/root/.openclaw/agency-agents/chief-financial-officer",
+        "agentDir": "/root/.openclaw/agents/chief-financial-officer/agent"
+      },
+      {
+        "id": "change-management-consultant",
+        "name": "change-management-consultant",
+        "workspace": "/root/.openclaw/agency-agents/change-management-consultant",
+        "agentDir": "/root/.openclaw/agents/change-management-consultant/agent"
+      },
+      {
+        "id": "business-strategist",
+        "name": "business-strategist",
+        "workspace": "/root/.openclaw/agency-agents/business-strategist",
+        "agentDir": "/root/.openclaw/agents/business-strategist/agent"
+      },
+      {
+        "id": "accounts-payable-agent",
+        "name": "accounts-payable-agent",
+        "workspace": "/root/.openclaw/agency-agents/accounts-payable-agent"
+      },
+      {
+        "id": "xr-interface-architect",
+        "name": "xr-interface-architect",
+        "workspace": "/root/.openclaw/agency-agents/xr-interface-architect"
+      },
+      {
+        "id": "xr-immersive-developer",
+        "name": "xr-immersive-developer",
+        "workspace": "/root/.openclaw/agency-agents/xr-immersive-developer"
+      },
+      {
+        "id": "terminal-integration-specialist",
+        "name": "terminal-integration-specialist",
+        "workspace": "/root/.openclaw/agency-agents/terminal-integration-specialist"
+      },
+      {
+        "id": "macos-spatial-metal-engineer",
+        "name": "macos-spatial-metal-engineer",
+        "workspace": "/root/.openclaw/agency-agents/macos-spatial-metal-engineer"
+      },
+      {
+        "id": "threat-detection-engineer",
+        "name": "threat-detection-engineer",
+        "workspace": "/root/.openclaw/agency-agents/threat-detection-engineer"
+      },
+      {
+        "id": "compliance-auditor",
+        "name": "compliance-auditor",
+        "workspace": "/root/.openclaw/agency-agents/compliance-auditor"
+      },
+      {
+        "id": "cloud-security-architect",
+        "name": "cloud-security-architect",
+        "workspace": "/root/.openclaw/agency-agents/cloud-security-architect"
+      },
+      {
+        "id": "blockchain-security-auditor",
+        "name": "blockchain-security-auditor",
+        "workspace": "/root/.openclaw/agency-agents/blockchain-security-auditor"
+      },
+      {
+        "id": "security-architect",
+        "name": "security-architect",
+        "workspace": "/root/.openclaw/agency-agents/security-architect"
+      },
+      {
+        "id": "application-security-engineer",
+        "name": "application-security-engineer",
+        "workspace": "/root/.openclaw/agency-agents/application-security-engineer"
+      },
+      {
+        "id": "pipeline-analyst",
+        "name": "pipeline-analyst",
+        "workspace": "/root/.openclaw/agency-agents/pipeline-analyst"
+      },
+      {
+        "id": "outbound-strategist",
+        "name": "outbound-strategist",
+        "workspace": "/root/.openclaw/agency-agents/outbound-strategist"
+      },
+      {
+        "id": "offer-lead-gen-strategist",
+        "name": "offer-lead-gen-strategist",
+        "workspace": "/root/.openclaw/agency-agents/offer-lead-gen-strategist"
+      },
+      {
+        "id": "discovery-coach",
+        "name": "discovery-coach",
+        "workspace": "/root/.openclaw/agency-agents/discovery-coach"
+      },
+      {
+        "id": "sales-coach",
+        "name": "sales-coach",
+        "workspace": "/root/.openclaw/agency-agents/sales-coach"
+      },
+      {
+        "id": "account-strategist",
+        "name": "account-strategist",
+        "workspace": "/root/.openclaw/agency-agents/account-strategist"
+      },
+      {
+        "id": "meeting-notes-specialist",
+        "name": "meeting-notes-specialist",
+        "workspace": "/root/.openclaw/agency-agents/meeting-notes-specialist"
+      },
+      {
+        "id": "jira-workflow-steward",
+        "name": "jira-workflow-steward",
+        "workspace": "/root/.openclaw/agency-agents/jira-workflow-steward"
+      },
+      {
+        "id": "trend-researcher",
+        "name": "trend-researcher",
+        "workspace": "/root/.openclaw/agency-agents/trend-researcher"
+      },
+      {
+        "id": "product-manager",
+        "name": "product-manager",
+        "workspace": "/root/.openclaw/agency-agents/product-manager"
+      },
+      {
+        "id": "search-query-analyst",
+        "name": "search-query-analyst",
+        "workspace": "/root/.openclaw/agency-agents/search-query-analyst"
+      },
+      {
+        "id": "programmatic-display-buyer",
+        "name": "programmatic-display-buyer",
+        "workspace": "/root/.openclaw/agency-agents/programmatic-display-buyer"
+      },
+      {
+        "id": "ad-creative-strategist",
+        "name": "ad-creative-strategist",
+        "workspace": "/root/.openclaw/agency-agents/ad-creative-strategist"
+      },
+      {
+        "id": "social-media-strategist",
+        "name": "social-media-strategist",
+        "workspace": "/root/.openclaw/agency-agents/social-media-strategist"
+      },
+      {
+        "id": "short-video-editing-coach",
+        "name": "short-video-editing-coach",
+        "workspace": "/root/.openclaw/agency-agents/short-video-editing-coach"
+      },
+      {
+        "id": "reddit-community-builder",
+        "name": "reddit-community-builder",
+        "workspace": "/root/.openclaw/agency-agents/reddit-community-builder"
+      },
+      {
+        "id": "private-domain-operator",
+        "name": "private-domain-operator",
+        "workspace": "/root/.openclaw/agency-agents/private-domain-operator"
+      },
+      {
+        "id": "podcast-strategist",
+        "name": "podcast-strategist",
+        "workspace": "/root/.openclaw/agency-agents/podcast-strategist"
+      },
+      {
+        "id": "multi-platform-publisher",
+        "name": "multi-platform-publisher",
+        "workspace": "/root/.openclaw/agency-agents/multi-platform-publisher"
+      },
+      {
+        "id": "linkedin-content-creator",
+        "name": "linkedin-content-creator",
+        "workspace": "/root/.openclaw/agency-agents/linkedin-content-creator"
+      },
+      {
+        "id": "instagram-curator",
+        "name": "instagram-curator",
+        "workspace": "/root/.openclaw/agency-agents/instagram-curator"
+      },
+      {
+        "id": "email-marketing-strategist",
+        "name": "email-marketing-strategist",
+        "workspace": "/root/.openclaw/agency-agents/email-marketing-strategist"
+      },
+      {
+        "id": "douyin-strategist",
+        "name": "douyin-strategist",
+        "workspace": "/root/.openclaw/agency-agents/douyin-strategist"
+      },
+      {
+        "id": "cross-border-e-commerce-specialist",
+        "name": "cross-border-e-commerce-specialist",
+        "workspace": "/root/.openclaw/agency-agents/cross-border-e-commerce-specialist"
+      },
+      {
+        "id": "book-co-author",
+        "name": "book-co-author",
+        "workspace": "/root/.openclaw/agency-agents/book-co-author"
+      },
+      {
+        "id": "bilibili-content-strategist",
+        "name": "bilibili-content-strategist",
+        "workspace": "/root/.openclaw/agency-agents/bilibili-content-strategist"
+      },
+      {
+        "id": "app-store-optimizer",
+        "name": "app-store-optimizer",
+        "workspace": "/root/.openclaw/agency-agents/app-store-optimizer"
+      },
+      {
+        "id": "ai-citation-strategist",
+        "name": "ai-citation-strategist",
+        "workspace": "/root/.openclaw/agency-agents/ai-citation-strategist"
+      },
+      {
+        "id": "agentic-search-optimizer",
+        "name": "agentic-search-optimizer",
+        "workspace": "/root/.openclaw/agency-agents/agentic-search-optimizer"
+      },
+      {
+        "id": "aeo-foundations-architect",
+        "name": "aeo-foundations-architect",
+        "workspace": "/root/.openclaw/agency-agents/aeo-foundations-architect"
+      },
+      {
+        "id": "clinical-evidence-agent",
+        "name": "clinical-evidence-agent",
+        "workspace": "/root/.openclaw/agency-agents/clinical-evidence-agent"
+      },
+      {
+        "id": "web-gis-developer",
+        "name": "web-gis-developer",
+        "workspace": "/root/.openclaw/agency-agents/web-gis-developer"
+      },
+      {
+        "id": "spatial-data-scientist",
+        "name": "spatial-data-scientist",
+        "workspace": "/root/.openclaw/agency-agents/spatial-data-scientist"
+      },
+      {
+        "id": "spatial-data-engineer",
+        "name": "spatial-data-engineer",
+        "workspace": "/root/.openclaw/agency-agents/spatial-data-engineer"
+      },
+      {
+        "id": "solution-engineer",
+        "name": "solution-engineer",
+        "workspace": "/root/.openclaw/agency-agents/solution-engineer"
+      },
+      {
+        "id": "geoprocessing-specialist",
+        "name": "geoprocessing-specialist",
+        "workspace": "/root/.openclaw/agency-agents/geoprocessing-specialist"
+      },
+      {
+        "id": "cartography-designer",
+        "name": "cartography-designer",
+        "workspace": "/root/.openclaw/agency-agents/cartography-designer"
+      },
+      {
+        "id": "bim-gis-specialist",
+        "name": "bim-gis-specialist",
+        "workspace": "/root/.openclaw/agency-agents/bim-gis-specialist"
+      },
+      {
+        "id": "gis-analyst",
+        "name": "gis-analyst",
+        "workspace": "/root/.openclaw/agency-agents/gis-analyst"
+      },
+      {
+        "id": "3d-scene-developer",
+        "name": "3d-scene-developer",
+        "workspace": "/root/.openclaw/agency-agents/3d-scene-developer"
+      },
+      {
+        "id": "unreal-world-builder",
+        "name": "unreal-world-builder",
+        "workspace": "/root/.openclaw/agency-agents/unreal-world-builder"
+      },
+      {
+        "id": "unreal-technical-artist",
+        "name": "unreal-technical-artist",
+        "workspace": "/root/.openclaw/agency-agents/unreal-technical-artist"
+      },
+      {
+        "id": "unreal-systems-engineer",
+        "name": "unreal-systems-engineer",
+        "workspace": "/root/.openclaw/agency-agents/unreal-systems-engineer"
+      },
+      {
+        "id": "unreal-multiplayer-architect",
+        "name": "unreal-multiplayer-architect",
+        "workspace": "/root/.openclaw/agency-agents/unreal-multiplayer-architect"
+      },
+      {
+        "id": "unity-multiplayer-engineer",
+        "name": "unity-multiplayer-engineer",
+        "workspace": "/root/.openclaw/agency-agents/unity-multiplayer-engineer"
+      },
+      {
+        "id": "unity-editor-tool-developer",
+        "name": "unity-editor-tool-developer",
+        "workspace": "/root/.openclaw/agency-agents/unity-editor-tool-developer"
+      },
+      {
+        "id": "technical-artist",
+        "name": "technical-artist",
+        "workspace": "/root/.openclaw/agency-agents/technical-artist"
+      },
+      {
+        "id": "roblox-systems-scripter",
+        "name": "roblox-systems-scripter",
+        "workspace": "/root/.openclaw/agency-agents/roblox-systems-scripter"
+      },
+      {
+        "id": "level-designer",
+        "name": "level-designer",
+        "workspace": "/root/.openclaw/agency-agents/level-designer"
+      },
+      {
+        "id": "godot-shader-developer",
+        "name": "godot-shader-developer",
+        "workspace": "/root/.openclaw/agency-agents/godot-shader-developer"
+      },
+      {
+        "id": "blender-add-on-engineer",
+        "name": "blender-add-on-engineer",
+        "workspace": "/root/.openclaw/agency-agents/blender-add-on-engineer"
+      },
+      {
+        "id": "financial-analyst",
+        "name": "financial-analyst",
+        "workspace": "/root/.openclaw/agency-agents/financial-analyst"
+      },
+      {
+        "id": "bookkeeper-controller",
+        "name": "bookkeeper-controller",
+        "workspace": "/root/.openclaw/agency-agents/bookkeeper-controller"
+      },
+      {
+        "id": "wordpress-shopping-cart-engineer",
+        "name": "wordpress-shopping-cart-engineer",
+        "workspace": "/root/.openclaw/agency-agents/wordpress-shopping-cart-engineer"
+      },
+      {
+        "id": "wechat-mini-program-developer",
+        "name": "wechat-mini-program-developer",
+        "workspace": "/root/.openclaw/agency-agents/wechat-mini-program-developer"
+      },
+      {
+        "id": "technical-writer",
+        "name": "technical-writer",
+        "workspace": "/root/.openclaw/agency-agents/technical-writer"
+      },
+      {
+        "id": "sre-site-reliability-engineer",
+        "name": "sre-site-reliability-engineer",
+        "workspace": "/root/.openclaw/agency-agents/sre-site-reliability-engineer"
+      },
+      {
+        "id": "software-architect",
+        "name": "software-architect",
+        "workspace": "/root/.openclaw/agency-agents/software-architect"
+      },
+      {
+        "id": "rapid-prototyper",
+        "name": "rapid-prototyper",
+        "workspace": "/root/.openclaw/agency-agents/rapid-prototyper"
+      },
+      {
+        "id": "it-service-manager",
+        "name": "it-service-manager",
+        "workspace": "/root/.openclaw/agency-agents/it-service-manager"
+      },
+      {
+        "id": "incident-response-commander",
+        "name": "incident-response-commander",
+        "workspace": "/root/.openclaw/agency-agents/incident-response-commander"
+      },
+      {
+        "id": "git-workflow-master",
+        "name": "git-workflow-master",
+        "workspace": "/root/.openclaw/agency-agents/git-workflow-master"
+      },
+      {
+        "id": "feishu-integration-developer",
+        "name": "feishu-integration-developer",
+        "workspace": "/root/.openclaw/agency-agents/feishu-integration-developer"
+      },
+      {
+        "id": "database-optimizer",
+        "name": "database-optimizer",
+        "workspace": "/root/.openclaw/agency-agents/database-optimizer"
+      },
+      {
+        "id": "cms-developer",
+        "name": "cms-developer",
+        "workspace": "/root/.openclaw/agency-agents/cms-developer"
+      },
+      {
+        "id": "whimsy-injector",
+        "name": "whimsy-injector",
+        "workspace": "/root/.openclaw/agency-agents/whimsy-injector"
+      },
+      {
+        "id": "ux-architect",
+        "name": "ux-architect",
+        "workspace": "/root/.openclaw/agency-agents/ux-architect"
+      },
+      {
+        "id": "persona-walkthrough-specialist",
+        "name": "persona-walkthrough-specialist",
+        "workspace": "/root/.openclaw/agency-agents/persona-walkthrough-specialist"
+      },
+      {
+        "id": "brand-guardian",
+        "name": "brand-guardian",
+        "workspace": "/root/.openclaw/agency-agents/brand-guardian"
+      },
+      {
+        "id": "geographer",
+        "name": "geographer",
+        "workspace": "/root/.openclaw/agency-agents/geographer"
+      },
+      {
+        "id": "anthropologist",
+        "name": "anthropologist",
+        "workspace": "/root/.openclaw/agency-agents/anthropologist"
+      }
+    ]
+  },
+  "channels": {},
+  "meta": {
+    "lastTouchedVersion": "2026.6.11",
+    "lastTouchedAt": "2026-07-05T23:02:27.541Z"
+  }
+}
